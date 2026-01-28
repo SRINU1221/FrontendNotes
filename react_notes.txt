@@ -1,0 +1,131 @@
+ReactJs Notes:
+---------------
+	reactjs is a javascript library
+	reactjs is used to build dynamic and interactive user interfaces
+	 
+	developed by the facebook in 2011
+	
+	currently mostly widely used in JS library for frontend development
+	
+	used to create single page application(SPA)
+	
+What is DOM?
+
+DOM stands for Document Object Model.
+
+In simple words 👉
+👉 DOM is how the browser represents your HTML page so JavaScript can read, change, and control it.
+
+Think of DOM as a live tree structure of your web page.
+
+🧠 Easy analogy
+
+Imagine your HTML page is a house 🏠
+
+Rooms = HTML elements
+
+Furniture = tags like <p>, <div>, <button>
+
+Switches = events (click, hover, input)
+
+👉 DOM is the map of this house that JavaScript uses to:
+
+Find a room
+
+Change furniture
+
+Add/remove things
+
+Listen to actions
+
+Working of DOM -(Document Object Model)
+1.Browser takes the HTML and create the DOM
+2.JS helps us modify DOM based on the user actions or events
+3.in big applications, working with DOM becomes complicated
+
+
+problems with javascript:
+	JS is combersome
+	js is error prome
+	js is hard to maintain
+	
+react has a simpler mental model
+
+
+working of react:
+1.no need to worry about querying and updating DOM elements
+2.react creates a web page with small and reusable components
+3.react will take care of creating and updating DOM elements
+4.IT saves a lot of time by using the reactjs
+React is declarative -->you define the target UI state and then react figure out how to reach the state
+
+Introduction to Components:
+	->Components help us write resuable , modular and better organised code.
+	->react application is a tree of components with App ( the App component is a parent or root or main component of the application)
+	->component as the root bringing everything together
+	
+
+need of IDE(Integrated development environment)
+----------------------------------------
+streamlines development
+increases productivity
+simplifies complex tasks
+offers a unified workspace
+code autocomplete
+syntax highlighting
+version control
+error checking
+
+
+creat a react application:
+-------------------------
+->official tool is CRA(create react app)
+->vite is a modern tool to create react project
+->vite produces quick and small bundle size
+->vite: use npm run dev to launch dev server
+->use npm start for create react app
+
+Node.js is a JavaScript runtime that allows JavaScript to run outside the browser.
+We install Node.js in full-stack projects because it provides npm, which is used
+ to manage dependencies, run development servers, and build applications.
+In React development, Node.js is not used to run React in production, 
+but it is essential for project setup, package management, development tooling,
+ and build processes.
+ 
+ NPM is the default package manager for Node.js that allows developers to install, manage, and run JavaScript packages and project scripts efficiently.
+ 
+
+
+Project Structure:
+------------------
+1.node_modules/ has all the installed node packages
+2.public/ directory : contains static files that don't change
+3.src/ directory : main folder for the react code
+	components/ : reusable parts of the UI , like buttons or headers
+	assets/ : images,fonts and other static files
+	styles/: css or stylesheets
+4.package.json contains information about this project like name version dependencies on the react packages
+5.vite.config.js contains vite config
+
+file extensions:
+-----------------
+1  .js	
+	stands for javascript
+	contains regular javascript code
+	used for general logic and components
+	
+2  .jsx
+	stands for javascript XML
+	combines javascript with html-like tags
+	makes it easier to design UI components
+	
+	
+
+
+
+
+	
+
+	
+
+

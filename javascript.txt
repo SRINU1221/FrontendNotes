@@ -1,0 +1,651 @@
+javascript::
+
+giving instructions to a computer - CODE 
+the computer follows our instructions - running the code
+ex: the alert('hello srinu');  --> alert() function is used for the popup messages on webpage
+
+operator precedence in javascript:
+* / are done first
++ - are done after
+
+* / have the same priority and calculated from left to right
++ - the the same priority and calculated from left to right
+
+Math.round(2.2) ==> 2  because the 2.2<2.5 so 2.2
+Math.round(2.8) ==> 3 because the 2.8>2.5 so 2.3
+
+type coercion or automatic type conversion in javascript:
+'srinu'+2 ==> srinu2
+'srinu'+'2' ==> srinu2
+adding any number to string the javascript can convert the number into a string automatically
+
+character:
+--> letter(a,b,c)
+-->number(1,2,3)
+-->symbols(!,@,#....)
+-->escape character \' ---> here it will create the character with the single quotes   nd it is not mean to the end of the string 
+                    \" ----> here it will create the character with the double quotes 
+					\n --> it create the new line of the text
+					
+strings:
+--> 'srinu' -> we can write in single quotes
+--> "srinu" --> we can write in double quotes
+---> `srinu` --> string templates
+interpolation = insert value directly into the string.. for that we are going to use the ${}
+				`Items (${1+1})` ==> Items (2)
+
+multi line feature in string : `srinu
+								chauuna`  ==>srinu 
+											chauuna
+											
+											
+ARRAYS:
+
+let a=[1,2,4,5,'g',"srinu",{"a":10}];
+console.log(a);
+console.log(a[6]);
+a.push(100);
+a.push(200);
+a.pop();
+a.unshift(1000);
+a.unshift(2000);
+a.shift();
+console.log(a);
+console.log(a.valueOf());
+a.sort();
+console.log(a);
+console.log(a[2].toString());
+const p=(a[2].toString());
+console.log(typeof(p));
+a.splice(2,5);
+console.log(a);
+
+OUTPUT:
+[ 1, 2, 4, 5, 'g', 'srinu', { a: 10 } ]
+{ a: 10 }
+[ 1000, 1, 2, 4, 5, 'g', 'srinu', { a: 10 }, 100 ]
+[ 1000, 1, 2, 4, 5, 'g', 'srinu', { a: 10 }, 100 ]
+[ 1, 100, 1000, 2, 4, 5, { a: 10 }, 'g', 'srinu' ]
+1000
+string
+[ 1, 100, 'g', 'srinu' ]
+
+
+functions in javascript:
+-------------------------
+block of resuable code and Don't repeat yourself it encourages code reusability
+and it organise the code and performs specific tasks.
+
+
+//function declaration or function statements 
+function f1(){
+  console.log("srinu chauhan");
+}
+f1();
+
+//function expressions -- the function are stored in the variables 
+let f2=function(){
+  console.log("srinu chauhan");
+}
+f2();
+
+//arrow function -- are also called the fat arrow functions
+let f3=()=>{
+  console.log("srinu chauhan");
+}
+f3();
+
+
+
+//parameter and argument functions
+//the function call and pass the values those are actual values and those values are the actual values or arguments
+//the function declaratiion with values are parameters
+function f11(a,b){
+  let s=a+b;
+  console.log(s);
+}
+f11(10,20);
+
+
+let f12=(a,b)=>{
+  let s=a-b;
+  return s;
+}
+
+let res=f12(30,10);
+console.log(res);
+
+
+//default means we can give the default parameter values in the funtions
+function f1(a =1,b=5){
+    let res=a+b;
+    console.log(res);
+}
+f1();
+
+
+
+// rest --> why we use the rest in js functions --  if we have the more number of arguments then we 
+// need to pass the same number of parameters in the function defenation --  to reduce this issue 
+// we can use the rest(...)  three dots with name hence it will create those arguments into array or Object
+let f21=(...val)=>{
+    console.log(val);
+}
+f21(1,2,4,5,7,8,9,6,45,4,2,3,5,6);
+//output
+[
+  1, 2,  4, 5, 7, 8,
+  9, 6, 45, 4, 2, 3,
+  5, 6
+]
+
+// if we want to keep some arguments with parameters then we can give the names in parameters and remaining the elements we can use the rest ...val
+function f123(a,b,c, ...val){
+    console.log(a,b,val);
+}
+f123(10,20,30,2,5,6,4,7,8,9);
+
+
+Rest and Spread use the same syntax (...), but they do opposite jobs in JavaScript.
+1. REST Operator (...)
+
+👉 Collects multiple values into one array
+
+Used in function parameters
+function sum(...numbers) {
+  console.log(numbers); // [10, 20, 30]
+  let total = 0;
+  for (let n of numbers) {
+    total += n;
+  }
+  return total;
+}
+
+sum(10, 20, 30);
+
+What’s happening?
+
+...numbers collects all arguments
+
+Stores them in an array called numbers
+
+Another REST example (mixed params)
+function showDetails(name, ...skills) {
+  console.log(name);   // "Srinu"
+  console.log(skills); // ["React", "Java", "Spring Boot"]
+}
+
+showDetails("Srinu", "React", "Java", "Spring Boot");
+
+🔹 2. SPREAD Operator (...)
+
+👉 Expands an array/object into individual values
+
+Used when calling functions
+function add(a, b, c) {
+  return a + b + c;
+}
+
+let nums = [10, 20, 30];
+
+console.log(add(...nums)); // 60
+
+What’s happening?
+
+...nums spreads [10, 20, 30] into 10, 20, 30
+
+Spread with arrays
+let arr1 = [1, 2, 3];
+let arr2 = [4, 5];
+
+let merged = [...arr1, ...arr2];
+console.log(merged); // [1, 2, 3, 4, 5]
+
+Higher-Order Functions in JavaScript
+🔹 What is a Higher-Order Function?
+
+A higher-order function is a function that does at least one of the following:
+
+Takes another function as an argument
+
+Returns a function as a result
+
+So simply:
+
+A function that works with other functions.
+
+🔹 Example 1: Function as an Argument
+function greet(name) {
+  return "Hello " + name;
+}
+
+function processUser(name, callback) {
+  return callback(name);
+}
+
+console.log(processUser("Srinu", greet)); 
+// Output: Hello Srinu
+
+
+Here:
+
+processUser is a higher-order function
+
+Because it accepts another function (greet) as a parameter.
+
+🔹 Example 2: Function Returning Another Function
+function multiplier(factor) {
+  return function (number) {
+    return number * factor;
+  };
+}
+
+const double = multiplier(2);
+console.log(double(5)); // 10
+
+
+Here:
+
+multiplier is a higher-order function
+
+Because it returns a new function.
+
+
+Inner function + Outer function variables = Closure
+🔹 What is a Closure?
+
+A closure is created when:
+
+A function “remembers” the variables from its outer scope, even after the outer function has finished executing.
+
+In simple words:
+
+Inner function + Outer function variables = Closure
+
+🔹 Example 1: Basic Closure
+function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner;
+}
+
+const counter = outer();
+
+counter(); // 1
+counter(); // 2
+counter(); // 3
+
+
+Here:
+
+outer() runs and returns inner.
+
+Even after outer() is finished,
+inner() still remembers count.
+
+That memory is called a closure.
+
+🔹 Example 2: Real-World Use Case
+function createUser(name) {
+  return function () {
+    console.log("User name is:", name);
+  };
+}
+
+const user1 = createUser("Srinu");
+user1(); // User name is: Srinu
+
+
+Here:
+
+name is preserved inside the returned function.
+
+This is a closure.
+
+🔁 Relationship Between Closures & Higher-Order Functions
+
+They are often used together:
+
+function makeAdder(x) {
+  return function (y) {
+    return x + y;   // x is remembered (closure)
+  };
+}
+
+const add10 = makeAdder(10);
+console.log(add10(5)); // 15
+
+
+makeAdder → Higher-order function
+
+Inner function remembers x → Closure
+
+🧠 Interview One-Line Definitions
+
+Higher-Order Function:
+
+A function that takes another function as an argument or returns a function.
+
+Closure:
+
+A function that remembers variables from its outer lexical scope even after the outer function has finished executing.
+
+
+
+MAP() REDUCE() FILTER():
+1) map() — Transform Each Element
+👉 What it does
+
+map() creates a new array by applying a function to each element of the original array.
+
+Same length in → same length out (just transformed)
+
+✅ Syntax
+const newArray = arr.map((element, index, array) => {
+  return modifiedElement;
+});
+
+✅ Example 1: Square of numbers
+const nums = [1, 2, 3, 4];
+
+const squares = nums.map(n => n * n);
+
+console.log(squares); // [1, 4, 9, 16]
+
+✅ Example 2: Extract property (very common in React)
+const users = [
+  { id: 1, name: "Srinu" },
+  { id: 2, name: "Ravi" }
+];
+
+const names = users.map(u => u.name);
+
+console.log(names); // ["Srinu", "Ravi"]
+
+🔹 2) filter() — Select Some Elements
+👉 What it does
+
+filter() creates a new array with only those elements that pass a condition.
+
+Length may be smaller (or same), never bigger
+
+✅ Syntax
+const newArray = arr.filter((element, index, array) => {
+  return trueOrFalse;
+});
+
+✅ Example 1: Get even numbers
+const nums = [1, 2, 3, 4, 5, 6];
+
+const evens = nums.filter(n => n % 2 === 0);
+
+console.log(evens); // [2, 4, 6]
+
+✅ Example 2: Filter active users
+const users = [
+  { id: 1, name: "Srinu", active: true },
+  { id: 2, name: "Ravi", active: false }
+];
+
+const activeUsers = users.filter(u => u.active);
+
+console.log(activeUsers);
+// [{ id: 1, name: "Srinu", active: true }]
+
+🔹 3) reduce() — Combine into One Value
+👉 What it does
+
+reduce() reduces the entire array into a single value
+(number, string, object, or even another array).
+https://www.programiz.com/rust/online-compiler/
+Many values → one value
+
+✅ Syntax
+const result = arr.reduce((accumulator, currentValue, index, array) => {
+  return updatedAccumulator;
+}, initialValue);
+
+✅ Example 1: Sum of numbers
+const nums = [1, 2, 3, 4];
+
+const sum = nums.reduce((acc, curr) => {
+  return acc + curr;
+}, 0);
+
+console.log(sum); // 10
+
+✅ Example 2: Find max number
+const nums = [5, 1, 9, 3];
+
+const max = nums.reduce((acc, curr) => {
+  return curr > acc ? curr : acc;
+}, nums[0]);
+
+console.log(max); // 9
+
+✅ Example 3: Group by property (interview favorite 🔥)
+const users = [
+  { name: "Srinu", city: "Hyd" },
+  { name: "Ravi", city: "Hyd" },
+  { name: "Anil", city: "Delhi" }
+];
+
+const grouped = users.reduce((acc, user) => {
+  if (!acc[user.city]) {
+    acc[user.city] = [];
+  }
+  acc[user.city].push(user);
+  return acc;
+}, {});
+
+console.log(grouped);
+
+
+Output:
+
+{
+  Hyd: [
+    { name: "Srinu", city: "Hyd" },
+    { name: "Ravi", city: "Hyd" }
+  ],
+  Delhi: [
+    { name: "Anil", city: "Delhi" }
+  ]
+}
+
+🔁 Side-by-Side Summary
+Method	Purpose	Returns	Length of result
+map()	Transform elements	New array	Same as original
+filter()	Select elements	New array	≤ original
+reduce()	Combine to one value	Any type	Single value
+🧠 Easy Mental Model
+
+map → “Change each item”
+
+filter → “Keep some items”
+
+reduce → “Make one thing from many”
+
+🎯 Very Common Interview Pattern
+const users = [
+  { name: "Srinu", age: 24 },
+  { name: "Ravi", age: 17 },
+  { name: "Anil", age: 30 }
+];
+
+// Get names of users who are adults (age >= 18)
+const result = users
+  .filter(u => u.age >= 18)
+  .map(u => u.name);
+
+console.log(result); // ["Srinu", "Anil"]
+
+
+
+
+// map() -->
+const a=[1,2,4,5];
+
+const b=a.map(v=>v*2);
+console.log(b);
+//real time example
+const users = [
+    {id :1, name : "srinu"},
+    {id:2,name:"chauhan"},
+    {id:3,name:"korra"}
+    ];
+
+const ids = users.map(i=>i.id);
+console.log(ids);
+
+const name = users.map(i=>i.name);
+console.log(name);
+
+
+
+
+// filter()-->select the some elements what it does .. filter creates a new array onle those elements that pass a condition 
+
+const aa=[1,4,5,7,8,9,5,4,2,2,4,5,6,6,1,2,3,4,5,6,2,1,2,1,3];
+const even = aa.filter(i=> i%2 === 0);
+console.log(even);
+
+//real time example i want to filter the active users in the given object
+const user = [
+    {id:1, name:"srinu",age:20,active:true},
+     {id:2, name:"korra",age:30,active:false},
+      {id:3, name:"chauhan",age:40,active:true},
+       {id:4, name:"ram",age:50,active:false}
+    ];
+    
+const activeUsers = user.filter(i=>i.active===true);
+console.log(activeUsers);
+
+const inactiveusers = user.filter(i=>i.active===false);
+console.log(inactiveusers);
+
+
+
+Sync in js:
+Synchronous : means the code runs in a particular sequence of instructions given in the program. each instruction waits for the previous instruction to complete its execution
+
+Asynchronous :
+due to synchronous programing, sometimes important instructions get blocked due to some instructions, which causes
+a delay in the UI . Asynchronous code execution allows to execute next instruction 
+immediately and doesn't block the flow.
+
+console.log(1);
+console.log(2);
+console.log(3);
+
+setTimeout(()=>{
+    console.log("hello");
+},3000);
+
+console.log(5);
+
+output:
+1
+2
+3
+5
+hello
+
+
+promises in javascript:
+promise is for eventual completion of the task. it is an object in javascript.
+it is a solution to callback hell
+
+let promise = new Promise((resolve,reject)=>{
+});
+function with the two handlers
+
+resolve and reject are callbacks provided by the javascript.
+it has pending fullfilled reject
+pending : the result is undefined
+resolved(fullfilled) : the result is a value(fullfilled)
+rejected : the result is an error object 
+
+pending-->undefined
+reolve --> result
+reject --> error
+
+promise has the state and result -->  where the promise state[pending,resolve,rejected]
+result has the -->undefined, result and error
+
+const getPromise = () =>{
+    return new Promise((resolve,reject)=>{
+        console.log("i am a Promise");
+        resolve("success");
+    });
+}
+
+let p = getPromise();
+p.then((res)=>{
+    console.log("promise fullfilled" , res);
+});
+p.catch((err)=>{
+    console.log("rejected", err)
+})
+
+
+
+
+function asyncf(){
+    return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+            console.log("some data1 ");
+            resolve("success");
+        },4000)
+        
+    })
+}
+
+console.log("fetching the data ...1");
+let p1=asyncf();
+p1.then((res)=>{
+    console.log(res);
+});
+
+
+
+Async - Await:
+---------------
+async function always returns a promise
+async function myFunct(){
+...
+}
+
+await pauses the execution of its surrounding async function until the promise is settled.
+
+function api(){
+    return new Promise((resolve, reject)=>{
+        setTimeout(()=>{
+            console.log("weather data");
+            resolve(200);
+        },1000);
+        
+    })
+}
+
+async function getdata(){
+    await api();
+    await api();
+    await api();
+    await api();
+}
+
+
+
+
+
+
+
+
+											
+											
